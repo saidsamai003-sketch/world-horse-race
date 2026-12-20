@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <title>World Horse Race — Live Arena</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="World Horse Race home">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>WORLD<span class="brand-light">HORSE RACE</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="demo-label"><span class="demo-dot"></span> DEMO ARENA</span>
+          <button class="avatar-button" type="button" aria-label="Host profile">H</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="event-heading" aria-labelledby="event-title">
+          <div>
+            <div class="eyebrow"><span class="live-pill"><span></span> LIVE EVENT</span><span class="event-id">RACE #0248</span></div>
+            <h1 id="event-title">Global Grand Prix <span>🏆</span></h1>
+            <p>Ten nations. One finish line. Back your team to victory.</p>
+          </div>
+          <div class="race-controls">
+            <div class="timer-block">
+              <span class="timer-label">TIME LEFT</span>
+              <strong id="race-clock" aria-live="polite">01:00</strong>
+            </div>
+            <button id="race-toggle" class="button button-primary" type="button">
+              <span aria-hidden="true">▶</span> Start race
+            </button>
+            <button id="reset-race" class="button button-quiet" type="button" aria-label="Reset race">↻</button>
+          </div>
+        </section>
+
+        <section class="stat-strip" aria-label="Race stats">
+          <div class="stat">
+            <span class="stat-icon mint">♞</span>
+            <span><small>RACE STATUS</small><strong id="race-status">Ready to race</strong></span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon violet">♧</span>
+            <span><small>GIFTS SENT</small><strong id="gift-count">0</strong></span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon gold">✦</span>
+            <span><small>TOTAL POINTS</small><strong id="total-points">0</strong></span>
+          </div>
+          <div class="stat host-stat">
+            <span class="host-avatar">H</span>
+            <span><small>RACE HOST</small><strong>HorseRaceLive</strong></span>
+          </div>
+        </section>
+
+        <div class="main-grid">
+          <section class="panel race-panel" aria-labelledby="race-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">THE ARENA</span>
+                <h2 id="race-heading">Race track</h2>
+              </div>
+              <span class="track-key"><span></span> Horse position</span>
+            </div>
+            <div class="track" id="track" aria-label="Race track with 10 countries"></div>
+            <div class="track-footer">
+              <span>START</span>
+              <span class="track-note">Gifts give your horse a speed boost</span>
+              <span>FINISH <b>🏁</b></span>
+            </div>
+            <div class="winner-banner" id="winner-banner" hidden aria-live="assertive"></div>
+          </section>
+
+          <aside class="panel leaderboard-panel" aria-labelledby="leaderboard-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">THE CROWD FAVOURITES</span>
+                <h2 id="leaderboard-heading">Live leaderboard</h2>
+              </div>
+              <span class="live-dot-label"><span></span> LIVE</span>
+            </div>
+            <ol class="leaderboard" id="leaderboard"></ol>
+            <div class="leaderboard-foot"><span>Scores update instantly</span><span>PTS</span></div>
+          </aside>
+        </div>
+
+        <section class="panel support-panel" aria-labelledby="support-heading">
+          <div class="support-heading">
+            <div>
+              <span class="section-kicker">PICK YOUR CHAMPION</span>
+              <h2 id="support-heading">Send a gift, fuel the race</h2>
+              <p>Every gift adds points and gives your country's horse a boost.</p>
+            </div>
+            <span class="gift-demo-tag">DEMO GIFTS · NO PURCHASE</span>
+          </div>
+          <div class="country-grid" id="country-grid"></div>
+        </section>
+
+        <section class="panel activity-panel" aria-labelledby="activity-heading">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">FROM THE CROWD</span>
+              <h2 id="activity-heading">Live activity</h2>
+            </div>
+            <span class="activity-count" id="activity-count">0 gifts</span>
+          </div>
+          <ol class="activity-list" id="activity-list" aria-live="polite">
+            <li class="activity-empty">The crowd is warming up. Send the first gift!</li>
+          </ol>
+        </section>
+      </main>
+      <footer><span>WORLD HORSE RACE</span><span>Browser demo · TikTok LIVE connection not enabled</span></footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
